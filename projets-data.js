@@ -1,3 +1,4 @@
+js
 /* Mes projets */
 /* Pour ajouter un projet : copie un bloc { ... }, colle-le à la suite */
 /* (avec une virgule entre deux blocs) et change le texte */
@@ -8,98 +9,88 @@ const ORIGINES = {
   fac: 'Projet de fac'
 };
 
-/* la liste de tous mes projets : chaque projet est un bloc { ... } entre les crochets */
+/* la liste de tous mes projets */
 const PROJETS = [
 
-  /* Projet 1 */
+  /* Projet 1 : Heritage */
   {
-    id: 'projet-1',                       /* identifiant unique, sans espace ni accent (utilisé dans l'adresse) */
-    titre: 'Titre du projet 1',
-    origine: 'perso',                     /* "perso" ou "fac" */
-    type: 'Photographie',                 /* tu peux inventer : Mode, Communication, Design... */
-    annee: '2026',
-    image: 'images/projets/projet-1/couverture.jpg',
-    resume: 'Une phrase pour donner envie, affichée sur l\'encart.',
+    id: 'heritage',                       /* identifiant unique, utilisé dans l'adresse */
+    titre: 'Heritage',
+    origine: 'fac',
+    type: 'Web design',
+    annee: '2026',                        /* à corriger si besoin */
+    image: 'images/projets/heritage/couverture.jpg',
+    resume: "Projet tutoré : un site web consacré au vêtement provençal.",
 
-    /* Texte d'introduction : un paragraphe par ligne, le premier est l'accroche */
+    /* Texte d'introduction : le premier paragraphe est l'accroche */
     intro: [
-      'Phrase d\'accroche du projet.',
-      'Deuxième paragraphe : l\'idée de départ, ton rôle, le contexte.',
-      'Troisième paragraphe : le résultat, ce que tu en retiens.'
+      "Un site web pour raconter le vêtement provençal.",
+      "Heritage est un projet tutoré réalisé à la fac : la création d'un site web dédié au vêtement provençal, de la recherche à la maquette. (À remplacer par ton texte : le contexte, ton rôle, l'équipe.)",
+      "Ici, tu retrouves les visuels, les maquettes de recherche, les liens du projet et les dossiers à télécharger."
     ],
 
-    /* Galerie : une ligne par photo (la légende est facultative) */
+    /* Galerie principale (le titre de la section est personnalisable) */
+    titrePhotos: 'Visuels',
     photos: [
-      { src: 'images/projets/projet-1/photo1.jpg', legende: 'Légende 1' },
-      { src: 'images/projets/projet-1/photo2.jpg', legende: 'Légende 2' },
-      { src: 'images/projets/projet-1/photo3.jpg', legende: '' }
+      { src: 'images/projets/heritage/visuel1.jpg', legende: 'Page d\'accueil' },
+      { src: 'images/projets/heritage/visuel2.jpg', legende: '' },
+      { src: 'images/projets/heritage/visuel3.jpg', legende: '' }
     ],
 
-    /* Dossiers à télécharger : mets [] s'il n'y en a pas */
+    /* Deuxième galerie, facultative : maquettes de recherche. Mets [] pour la retirer */
+    maquettes: [
+      { src: 'images/projets/heritage/maquette1.jpg', legende: 'Recherches' },
+      { src: 'images/projets/heritage/maquette2.jpg', legende: '' }
+    ],
+
+    /* Liens externes : remplace les adresses par les vraies. Mets [] pour retirer */
+    liens: [
+      { nom: 'Voir le site Heritage', url: 'https://exemple.com',        format: 'Site web' },
+      { nom: 'Maquettes sur Figma',   url: 'https://www.figma.com/',     format: 'Figma' }
+    ],
+
+    /* Fichiers à télécharger */
     dossiers: [
-      { nom: 'Dossier de recherche', fichier: 'dossiers/projet-1-recherche.pdf', format: 'PDF' },
-      { nom: 'Moodboard',            fichier: 'dossiers/projet-1-moodboard.pdf', format: 'PDF' }
+      { nom: 'Dossier de recherche', fichier: 'dossiers/heritage-recherche.pdf', format: 'PDF' }
     ]
   },
 
-  /* Projet 2 */
+  /* Projet 2 : le jeu de société */
   {
-    id: 'projet-2',
-    titre: 'Titre du projet 2',
+    id: 'jeu-de-societe',
+    titre: 'Titre de ton jeu',            /* à remplacer par le vrai nom du jeu */
     origine: 'fac',
-    type: 'Communication',
+    type: 'Jeu de société',
     annee: '2026',
-    image: 'images/projets/projet-2/couverture.jpg',
-    resume: 'Un travail réalisé en L3 Culture et Communication.',
+    image: 'images/projets/jeu/couverture.jpg',
+    resume: "Un jeu de plateau de parcours autour du monde de la mode.",
+
     intro: [
-      'Phrase d\'accroche du projet.',
-      'Consigne du cours, démarche, ce que tu as réalisé.'
+      "Un jeu de plateau où la mode devient un parcours.",
+      "Création d'un jeu de société sur le thème de la mode, réalisé à la fac : un jeu de plateau de parcours. (À remplacer par ton texte : le concept, le public visé, ta démarche.)",
+      "Tu peux découvrir le matériel en images, puis jouer directement ici."
     ],
+
+    titrePhotos: 'Le jeu en images',
     photos: [
-      { src: 'images/projets/projet-2/photo1.jpg', legende: '' },
-      { src: 'images/projets/projet-2/photo2.jpg', legende: '' }
+      { src: 'images/projets/jeu/plateau.jpg', legende: 'Le plateau' },
+      { src: 'images/projets/jeu/cartes.jpg',  legende: 'Les cartes' },
+      { src: 'images/projets/jeu/pions.jpg',   legende: 'Les pions' }
     ],
+
+    /* Active le jeu en ligne. "regles" : les phrases affichées sous le plateau */
+    jeu: {
+      regles: [
+        "Chaque joueur lance le dé à son tour et avance du nombre de cases obtenu.",
+        "Les cases + te font avancer, les cases – te font reculer.",
+        "La case ↻ te permet de rejouer, la case ✕ te fait passer ton prochain tour.",
+        "Le premier arrivé à la Fashion Week a gagné."
+      ]
+    },
+
     dossiers: [
-      { nom: 'Rapport final', fichier: 'dossiers/projet-2-rapport.pdf', format: 'PDF' }
+      { nom: 'Règle du jeu', fichier: 'dossiers/jeu-regle.pdf', format: 'PDF' }
     ]
-  },
-
-  /* Projet 3 */
-  {
-    id: 'projet-3',
-    titre: 'Titre du projet 3',
-    origine: 'perso',
-    type: 'Mode',
-    annee: '2025',
-    image: 'images/projets/projet-3/couverture.jpg',
-    resume: 'Une série autour de la mode et du mouvement.',
-    intro: [
-      'Phrase d\'accroche du projet.',
-      'Présentation du projet.'
-    ],
-    photos: [
-      { src: 'images/projets/projet-3/photo1.jpg', legende: '' }
-    ],
-    dossiers: []
-  },
-
-  /* Projet 4 */
-  {
-    id: 'projet-4',
-    titre: 'Titre du projet 4',
-    origine: 'fac',
-    type: 'Mode',
-    annee: '2026',
-    image: 'images/projets/projet-4/couverture.jpg',
-    resume: 'Un projet de fac autour de l\'image de mode.',
-    intro: [
-      'Phrase d\'accroche du projet.',
-      'Présentation du projet.'
-    ],
-    photos: [
-      { src: 'images/projets/projet-4/photo1.jpg', legende: '' }
-    ],
-    dossiers: []
   }
 
 ];

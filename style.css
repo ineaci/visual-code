@@ -705,6 +705,152 @@ footer p { margin: 0; }
 
 .detail-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
+/* Le jeu de plateau en ligne */
+.jeu { margin-bottom: 140px; }
+
+/* ligne « Joueurs : 2 / Nouvelle partie » */
+.jeu-reglage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.jeu-reglage label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gris);
+}
+
+.jeu-reglage select {
+  padding: 6px 12px;
+  border: 1px solid var(--noir);
+  background: var(--papier);
+  color: var(--noir);
+  font-family: var(--sans);
+}
+
+/* boutons du jeu : pastille noire */
+.jeu-bouton {
+  padding: 10px 30px;
+  border: none;
+  border-radius: 999px;
+  background: var(--noir);
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.jeu-bouton:hover { opacity: 0.8; }
+.jeu-bouton:disabled { opacity: 0.35; cursor: default; }
+
+/* le plateau : une grille, le nombre de colonnes est réglé par jeu.js */
+.jeu-plateau {
+  display: grid;
+  gap: 6px;
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 1 / 1;
+  padding: 5px;
+  border: 1px solid var(--noir);
+  background: var(--papier);
+  font-size: clamp(0.5rem, 1.4vw, 0.75rem);
+  line-height: 1.2;
+}
+
+.case-haut { display: flex; justify-content: space-between; gap: 4px; }
+.case-num { font-family: var(--serif); font-style: italic; }
+.case-symbole { font-weight: 400; }
+
+/* départ et arrivée */
+.case-bord { background: var(--creme-fonce); border-width: 2px; }
+
+/* les cases spéciales */
+.case-bonus  { background: var(--creme-fonce); }
+.case-malus  { background: var(--noir); color: var(--creme); }
+.case-rejoue { border-style: double; border-width: 4px; }
+.case-passe  { border-style: dashed; }
+
+/* les pions */
+.case-pions { display: flex; flex-wrap: wrap; gap: 3px; }
+
+.pion {
+  display: inline-block;
+  width: clamp(9px, 2vw, 16px);
+  height: clamp(9px, 2vw, 16px);
+  border: 1px solid var(--noir);
+  border-radius: 50%;
+}
+
+/* dé, tour de jeu et message */
+.jeu-panneau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.jeu-tour {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.jeu-de {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border: 1px solid var(--noir);
+  background: var(--papier);
+  font-family: var(--serif);
+  font-size: 2.4rem;
+}
+
+.jeu-de.lance { animation: lancerDe 0.5s ease; }
+
+@keyframes lancerDe {
+  0%   { transform: rotate(0deg) scale(0.8); }
+  60%  { transform: rotate(300deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.jeu-message {
+  flex-basis: 100%;
+  margin: 0;
+  min-height: 1.8em;
+  color: var(--gris);
+}
+
+/* les règles, dépliables */
+.jeu-regles { margin-top: 30px; color: var(--gris); }
+
+.jeu-regles summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--noir);
+}
+
+.jeu-regles ol { margin: 16px 0 0; padding-left: 20px; max-width: 620px; }
+
 /* Téléphone : toujours à la fin du fichier */
 @media (max-width: 800px) {
   body > header {
