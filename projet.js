@@ -67,35 +67,16 @@ if (position === -1) {
   const maquettes = creerGalerie('Maquettes', p.maquettes);
 
   /* le jeu en ligne : seulement si le projet a un bloc "jeu" */
+  /* la zone #jeu est vide : c'est jeu.js qui construit le jeu dedans */
   let jeu = '';
   if (p.jeu) {
     const regles = (p.jeu.regles || []).map(function (r) { return `<li>${r}</li>`; }).join('');
     jeu = titreSection('Jouer en ligne') + `
-      <div class="jeu detail-bloc" id="jeu">
-        <div class="jeu-reglage">
-          <label for="jeu-nb">Joueurs</label>
-          <select id="jeu-nb">
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-          </select>
-          <button type="button" class="jeu-bouton" id="jeu-demarrer">Nouvelle partie</button>
-        </div>
-
-        <div class="jeu-plateau" id="jeu-plateau"></div>
-
-        <div class="jeu-panneau">
-          <p class="jeu-tour" id="jeu-tour"></p>
-          <div class="jeu-de" id="jeu-de">–</div>
-          <button type="button" class="jeu-bouton" id="jeu-lancer">Lancer le dé</button>
-          <p class="jeu-message" id="jeu-message" aria-live="polite"></p>
-        </div>
-
-        <details class="jeu-regles">
-          <summary>Règles du jeu</summary>
-          <ol>${regles}</ol>
-        </details>
-      </div>`;
+      <div class="jeu detail-bloc" id="jeu"></div>
+      <details class="jeu-regles detail-bloc">
+        <summary>Résumé des règles</summary>
+        <ol>${regles}</ol>
+      </details>`;
   }
 
   const liens    = creerListe('Liens', p.liens, 'url');

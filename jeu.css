@@ -1,0 +1,264 @@
+/* ============================================ */
+/* CATWALK : styles du jeu en ligne             */
+/* (fichier à lier dans projet.html)            */
+/* ============================================ */
+
+.jeu {
+  --jeu-rouge: #c75454;            /* le rouge du titre CATWALK */
+  --jeu-rose: #f3d9d0;             /* rose du visuel */
+  --jeu-peche: #e9c9b5;            /* couleur des cartes Haut */
+  --jeu-sauge: #b0ae9b;            /* couleur des cartes Bas */
+  --jeu-taupe: #9a8678;            /* couleur des cartes Accessoires */
+  --jeu-beige: #e0d6c4;            /* cartes Culture */
+  --jeu-vert: #c6cdb8;             /* cartes Frip ou Flop */
+  margin-bottom: 140px;
+}
+
+.jeu .cache { display: none; }
+
+/* texte, titres, boutons */
+.jeu-texte { margin: 0 0 14px; color: var(--gris); }
+
+.jeu-tour {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.jeu-bouton {
+  padding: 10px 26px;
+  border: 1px solid var(--noir);
+  border-radius: 999px;
+  background: var(--noir);
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.jeu-bouton:hover { opacity: 0.8; }
+.jeu-bouton:disabled { opacity: 0.35; cursor: default; }
+
+.jeu-bouton-clair { background: transparent; color: var(--noir); }
+
+.jeu-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.jeu-lien {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--gris);
+  padding: 0 0 3px;
+  color: var(--gris);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.jeu-recommencer { margin: 40px 0 0; }
+
+/* écran de départ */
+.jeu-reglage { max-width: 520px; }
+
+.jeu-reglage label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gris);
+}
+
+.jeu-reglage select,
+.jeu-nom input {
+  padding: 6px 12px;
+  border: 1px solid var(--noir);
+  background: var(--papier);
+  color: var(--noir);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.jeu-noms { display: grid; gap: 10px; margin: 8px 0 24px; }
+.jeu-nom { display: flex; align-items: center; gap: 12px; }
+.jeu-nom input { flex: 1; }
+
+/* pions */
+.jeu-pion {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--noir);
+  border-radius: 50%;
+}
+
+.jeu-pion-grand { width: 26px; height: 26px; }
+
+/* disposition : plateau à gauche, actions à droite */
+.jeu-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 50px;
+  align-items: start;
+}
+
+/* le plateau : ton image, avec des coins plus grands que les côtés (comme sur ton visuel) */
+.jeu-plateau {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(5, 1fr) 1.5fr;
+  grid-template-rows: 1.5fr repeat(5, 1fr) 1.5fr;
+  aspect-ratio: 1 / 1;
+  background-size: 100% 100%;
+  border: 1px solid var(--noir);
+}
+
+/* cases invisibles : elles servent seulement à poser les pions */
+.jeu-case {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding: 3px;
+}
+
+/* la case où se trouve le joueur dont c'est le tour */
+.jeu-case-actif { box-shadow: inset 0 0 0 3px rgba(17, 17, 17, 0.55); }
+
+.jeu-pions { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+
+.jeu-pions .jeu-pion {
+  width: clamp(10px, 2.4vw, 22px);
+  height: clamp(10px, 2.4vw, 22px);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--noir);
+}
+
+/* zone d'action */
+.jeu-controle {
+  padding: 26px;
+  border: 1px solid var(--noir);
+  background: var(--papier);
+}
+
+.jeu-de {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 18px;
+  border: 1px solid var(--noir);
+  background: #fff;
+  font-family: var(--serif);
+  font-size: 2.4rem;
+}
+
+.jeu-de.lance { animation: jeuLancer 0.5s ease; }
+
+@keyframes jeuLancer {
+  0%   { transform: rotate(0deg) scale(0.8); }
+  60%  { transform: rotate(300deg) scale(1.15); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.jeu-message { margin: 16px 0 0; min-height: 1.8em; color: var(--gris); }
+
+/* cartes */
+.jeu-carte { width: 130px; height: auto; border: 1px solid var(--noir); background: #fff; }
+
+.jeu-achat { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+
+.jeu-carte-texte {
+  max-width: 240px;
+  margin-bottom: 14px;
+  padding: 18px 18px 14px;
+  border: 1px solid var(--noir);
+  text-align: center;
+}
+
+.jeu-carte-texte h4 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  color: var(--jeu-rouge);
+}
+
+.jeu-carte-texte p { margin: 0; font-size: 0.85rem; line-height: 1.5; color: var(--noir); }
+.jeu-carte-culture { background: var(--jeu-beige); }
+.jeu-carte-frip, .jeu-carte-flop { background: var(--jeu-vert); }
+
+/* joueurs */
+.jeu-joueurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 50px;
+}
+
+.jeu-joueur { padding: 16px 18px; border: 1px solid var(--gris); }
+.jeu-joueur.actif { border-color: var(--noir); background: var(--papier); }
+.jeu-joueur-tete { display: flex; align-items: center; gap: 10px; }
+.jeu-argent { margin-left: auto; font-family: var(--serif); font-size: 1.3rem; }
+.jeu-joueur small { color: var(--gris); }
+.jeu-mini { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.jeu-mini img { width: 34px; height: auto; border: 1px solid var(--gris); }
+.jeu-mini em { color: var(--gris); font-size: 0.8rem; }
+
+/* Fashion Show */
+.jeu-garderobe { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+
+.jeu-choix { padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
+.jeu-choix .jeu-carte { width: 92px; }
+.jeu-choix.choisi { border-color: var(--jeu-rouge); }
+
+.jeu-defile { display: grid; gap: 18px; margin-bottom: 22px; }
+.jeu-look { padding-bottom: 14px; border-bottom: 1px solid var(--gris); }
+.jeu-look-cartes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.jeu-look-cartes .jeu-carte { width: 70px; }
+
+.jeu-scores { margin: 0 0 18px; padding-left: 18px; }
+
+.jeu-gagnant {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--jeu-rouge);
+}
+
+/* téléphone : le plateau passe au-dessus des actions */
+@media (max-width: 800px) {
+  .jeu-table { grid-template-columns: 1fr; gap: 30px; }
+  .jeu-plateau { padding: 6px; gap: 3px; }
+  .jeu-controle { padding: 18px; }
+  .jeu-carte { width: 110px; }
+}
+
+/* résumé des règles, dépliable (sous le jeu) */
+.jeu-regles { margin: -100px 0 140px; color: var(--gris); }
+
+.jeu-regles summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--noir);
+}
+
+.jeu-regles ol { margin: 16px 0 0; padding-left: 20px; max-width: 620px; }
