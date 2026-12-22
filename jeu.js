@@ -12,6 +12,8 @@ if (jeuZone) { (function () {
 
   /* dossier où sont rangées les images des cartes */
   const DOSSIER_CARTES = 'images/projets/jeu/cartes/';
+  /* images des billets : billet-50.jpg, billet-20.jpg, billet-5.jpg dans ce dossier */
+  const DOSSIER_BILLETS = 'images/projets/jeu/billet-';
 
   const ARGENT_DEPART = 100;   /* Fashion Coins (FC) reçus au début */
   const BONUS_DEPART = 20;     /* FC reçus à chaque passage par la case Départ */
@@ -370,6 +372,24 @@ if (jeuZone) { (function () {
     return `<div class="jeu-plateau" style="background-image:url('${IMAGE_PLATEAU}')">${cases}</div>`;
   }
 
+  /* le portefeuille d'un joueur, dessiné avec les images des billets (50, 20 et 5 FC) */
+  function htmlBillets(montant) {
+    let reste = montant;
+    let h = '';
+    [50, 20, 5].forEach(function (valeur) {
+      const n = Math.floor(reste / valeur);
+      reste -= n * valeur;
+      if (n > 0) {
+        h += `<span style="display:inline-flex;align-items:center;gap:4px;margin:6px 10px 0 0">
+                <img src="${DOSSIER_BILLETS}${valeur}.jpg" alt="Billet de ${valeur} FC" style="width:46px;height:auto;border:1px solid #6b665e">
+                <strong>×${n}</strong>
+              </span>`;
+      }
+    });
+    if (reste > 0) { h += `<span style="margin-top:6px">+ ${reste} FC</span>`; }
+    return h || '<em>Plus un seul billet</em>';
+  }
+
   /* la liste des joueurs : argent, tours, garde-robe */
   function htmlJoueurs() {
     return `<div class="jeu-joueurs">${joueurs.map(function (j, k) {
@@ -383,6 +403,7 @@ if (jeuZone) { (function () {
                   <strong>${esc(j.nom)}</strong>
                   <span class="jeu-argent">${j.argent} FC</span>
                 </div>
+                <div class="jeu-billets" style="display:flex;flex-wrap:wrap;align-items:center">${htmlBillets(j.argent)}</div>
                 <small>${j.fini ? 'Plateau terminé' : 'Tour ' + Math.min(j.tours + 1, TOURS_TOTAL) + ' / ' + TOURS_TOTAL} · ${j.haut.length + j.bas.length + j.acc.length} carte(s)</small>
                 <div class="jeu-mini">${mini || '<em>Garde-robe vide</em>'}</div>
               </div>`;
