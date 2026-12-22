@@ -18,7 +18,7 @@ if (jeuZone) { (function () {
   const TOURS_TOTAL = 2;       /* nombre de tours de plateau avant le Fashion Show */
 
   /* image du vrai plateau */
-  const IMAGE_PLATEAU = 'images/projets/jeu/plateau.jpg';
+  const IMAGE_PLATEAU = 'imagesprojetsjeuplateau.jpg/plateau.jpg.PNG';
 
   /* les 24 cases du plateau, dans l'ordre du parcours (sens inverse des aiguilles d'une montre),
      en partant de la case Départ en bas à gauche. Format : "type|nom de la case"
