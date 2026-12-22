@@ -253,7 +253,10 @@ if (jeuZone) { (function () {
       proposerAchat('acc', 0, 'case');
 
     } else if (c.type === 'rien') {
-      attente = { genre: 'info', texte: `${c.nom} : rien à faire sur cette case.` };
+      /* case sans achat ni action : on passe directement au joueur suivant */
+      const avant = message;
+      finTour();
+      message = avant + ' Aucune action sur cette case.';
 
     } else if (c.type === 'frip') {
       const carte = piocher('frip');
