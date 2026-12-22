@@ -18,29 +18,35 @@ if (jeuZone) { (function () {
   const TOURS_TOTAL = 2;       /* nombre de tours de plateau avant le Fashion Show */
 
   /* image du vrai plateau */
-  const IMAGE_PLATEAU = 'imagesprojetsjeuplateau.jpg/plateau.jpg.PNG';
+  const IMAGE_PLATEAU = 'images/projets/jeu/plateau.jpg';
 
   /* les 24 cases du plateau, dans l'ordre du parcours (sens inverse des aiguilles d'une montre),
      en partant de la case Départ en bas à gauche. Format : "type|nom de la case"
-     types : depart | vetement (choix haut ou bas) | haut | bas | accessoire | culture | frip (= Frip ou Flop)
-             "+50" ou "-50" = case Argent
-     ⚠ Les rues sans consigne écrite sur ton plateau sont réglées sur "vetement" (au choix haut ou bas) :
-       change le type si ta règle est différente. */
+     types :
+       depart        = case Départ
+       achat         = case « achat » (verte) : on peut acheter un haut, un bas ou un accessoire
+       culture       = on pioche une carte Culture Mode
+       frip          = on pioche une carte Frip ou Flop
+       gratuit-haut  = on pioche un haut gratuit
+       gratuit-bas   = on pioche un bas gratuit
+       gratuit-acc   = on pioche un accessoire gratuit
+       rien          = case sans effet (les rues)
+       "+50" ou "-50" = case Argent : on reçoit / on donne ce montant à la banque */
   const PLATEAU = [
     /* côté bas, vers la droite */
-    'depart|À vos dressing', 'vetement|Achat', 'vetement|Boulevard Chanel', 'culture|Culture', 'vetement|Place Wintour', 'vetement|Avenue Vinted',
+    'depart|À vos dressing', 'achat|Achat', 'rien|Boulevard Chanel', 'culture|Culture', 'rien|Place Wintour', 'rien|Avenue Vinted',
     /* coin bas droite */
     'frip|Frip ou Flop',
     /* côté droit, vers le haut */
-    'vetement|Rue Coco', 'accessoire|Avenue Birkin', 'culture|Culture', 'vetement|Place Schiaparelli', '-50|Tu as acheté de la fast fashion',
+    'rien|Rue Coco', 'gratuit-acc|Avenue Birkin', 'culture|Culture', 'rien|Place Schiaparelli', '-50|Tu as acheté de la fast fashion',
     /* coin haut droite */
     'frip|Frip ou Flop',
     /* côté haut, vers la gauche */
-    'haut|Avenue Emmaüs', 'vetement|Achat', 'culture|Culture', 'vetement|Rue Christian', 'vetement|Rue Blazy',
+    'gratuit-haut|Avenue Emmaüs', 'achat|Achat', 'culture|Culture', 'rien|Rue Christian', 'rien|Rue Blazy',
     /* coin haut gauche */
     'frip|Frip ou Flop',
     /* côté gauche, vers le bas */
-    "accessoire|Rue de l'Escarpin", 'vetement|Achat', 'culture|Culture', 'bas|Place Levis', '+50|Tu as gagné un concours de mode'
+    "rien|Rue de l'Escarpin", 'achat|Achat', 'culture|Culture', 'gratuit-bas|Place Levis', '+50|Tu as gagné un concours de mode'
   ];
 
   /* couleur des 6 pions */
@@ -234,14 +240,20 @@ if (jeuZone) { (function () {
       remettre('culture', carte);        /* les cartes Culture se rejouent en boucle */
       attente = { genre: 'culture', carte: carte };
 
-    } else if (c.type === 'vetement') {
-      attente = { genre: 'choix' };      /* le joueur choisit : Haut ou Bas */
+    } else if (c.type === 'achat') {
+      attente = { genre: 'choix' };      /* le joueur choisit : haut, bas ou accessoire */
 
-    } else if (c.type === 'haut' || c.type === 'bas') {
-      proposerAchat(c.type, null, 'case');
+    } else if (c.type === 'gratuit-haut') {
+      proposerAchat('haut', 0, 'case');
 
-    } else if (c.type === 'accessoire') {
-      proposerAchat('acc', null, null);
+    } else if (c.type === 'gratuit-bas') {
+      proposerAchat('bas', 0, 'case');
+
+    } else if (c.type === 'gratuit-acc') {
+      proposerAchat('acc', 0, 'case');
+
+    } else if (c.type === 'rien') {
+      attente = { genre: 'info', texte: `${c.nom} : rien à faire sur cette case.` };
 
     } else if (c.type === 'frip') {
       const carte = piocher('frip');
@@ -393,11 +405,13 @@ if (jeuZone) { (function () {
               <button type="button" class="jeu-bouton" data-act="ok">Compris</button>`;
 
     } else if (attente.genre === 'choix') {
-      haut = `<p class="jeu-texte">Case Achat vêtement : quelle pioche ?</p>
+      haut = `<p class="jeu-texte">Case Achat : que veux-tu acheter ?</p>
               <div class="jeu-boutons">
                 <button type="button" class="jeu-bouton" data-act="choisir" data-cat="haut">Un haut</button>
                 <button type="button" class="jeu-bouton" data-act="choisir" data-cat="bas">Un bas</button>
-              </div>`;
+                <button type="button" class="jeu-bouton" data-act="choisir" data-cat="acc">Un accessoire</button>
+              </div>
+              <button type="button" class="jeu-bouton jeu-bouton-clair" data-act="ok">Je n'achète rien</button>`;
 
     } else if (attente.genre === 'frip') {
       const c = attente.carte;
