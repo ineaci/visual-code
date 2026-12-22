@@ -1,5 +1,12 @@
 /* Page projets : encarts et filtres */
 
+/* 0. Vérification : le fichier projets-data.js doit être chargé avant */
+if (typeof PROJETS === 'undefined' || typeof ORIGINES === 'undefined') {
+  document.getElementById('projets-liste').innerHTML =
+    '<p class="projets-intro">Les projets ne se chargent pas : le fichier projets-data.js est absent ou contient une erreur.</p>';
+  throw new Error('projets-data.js non chargé');
+}
+
 /* 1. Les zones de la page */
 const listeProjets = document.getElementById('projets-liste');
 const zoneOrigine = document.getElementById('filtres-origine');
