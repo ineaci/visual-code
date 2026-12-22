@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projet — Inea Civaux</title>
+
+  <!-- Polices : Cormorant Garamond (nom et titres), Jost (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Fichier de style -->
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="jeu.css?v=3">
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Inea.C</a>
+    <nav>
+      <a href="index.html#portfolio">Portfolio</a>
+      <a href="projets.html">Projets</a>
+      <a href="index.html#apropos">À propos</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- DÉTAIL DU PROJET : rempli par projet.js (et le jeu par jeu.js) -->
+  <main class="detail-page" id="projet-detail"></main>
+
+  <footer>
+    <p>© 2026 Inea Civaux — Tous droits réservés</p>
+  </footer>
+
+  <!-- VISIONNEUSE : photo agrandie au clic -->
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="">
+    <p class="lightbox-legende"></p>
+    <button class="lightbox-fermer" aria-label="Fermer">Fermer ✕</button>
+  </div>
+
+  <!-- DIAGNOSTIC : si un fichier est introuvable ou contient une erreur, un encadré rouge s'affiche en bas de l'écran -->
+  <script>
+    function afficherErreur(texte) {
+      var boite = document.getElementById('diag');
+      if (!boite) {
+        boite = document.createElement('pre');
+        boite.id = 'diag';
+        boite.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;margin:0;padding:14px 16px;max-height:45vh;overflow:auto;background:#fff;color:#b00020;border-top:3px solid #b00020;font:12px/1.4 monospace;white-space:pre-wrap';
+        document.body.appendChild(boite);
+      }
+      boite.textContent += texte + '\n';
+    }
+    window.addEventListener('error', function (e) {
+      if (e.target && e.target.src) {
+        afficherErreur('FICHIER INTROUVABLE : ' + e.target.src);
+      } else {
+        afficherErreur('ERREUR : ' + e.message + '\n  dans ' + (e.filename || '?') + ' ligne ' + e.lineno);
+      }
+    }, true);
+  </script>
+
+  <!-- ORDRE IMPORTANT : les données, la page, le jeu, puis les effets -->
+  <script src="projets-data.js?v=3"></script>
+  <script src="projet.js?v=3"></script>
+  <script src="jeu.js?v=3"></script>
+  <script src="script.js?v=3"></script>
+
+</body>
+</html>
