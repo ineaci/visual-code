@@ -70,7 +70,9 @@ const PROJETS = [
     origine: 'fac',
     type: 'Jeu de société',
     annee: '2026',
-    image: 'images/catwalk-couverture.jpg',
+    image: 'images/catwalk-couverture.jpg',            /* image de l'encart (page Projets) */
+    imageDetail: 'images/catwalk-plateau.jpg',         /* image en haut de la page de présentation : le plateau */
+    couvertureEntiere: true,                           /* true = le plateau est montré en entier, sans être coupé */
     resume: "Un jeu de plateau de parcours : achète, découvre la culture mode et élis l'icône de la partie.",
 
     intro: [
@@ -80,12 +82,6 @@ const PROJETS = [
     ],
 
     galeries: [
-      {
-        titre: 'Le plateau',
-        photos: [
-          { src: 'images/catwalk-plateau.jpg', legende: 'Le plateau de jeu' }
-        ]
-      },
       {
         titre: 'Les cartes',
         largeur: 150,                     /* taille des cartes en pixels : 150 = petites */

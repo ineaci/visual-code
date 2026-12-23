@@ -113,7 +113,7 @@ if (position === -1) {
       <h1>${p.titre}</h1>
     </header>
 
-    <img class="detail-couverture detail-bloc" src="${p.image}" alt="${p.titre}">
+    <img class="detail-couverture detail-bloc" src="${p.imageDetail || p.image}" alt="${p.titre}"${p.couvertureEntiere ? ' style="aspect-ratio:auto;max-width:760px;filter:none"' : ''}>
 
     <div class="detail-intro detail-bloc">${intro}</div>
 
