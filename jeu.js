@@ -11,16 +11,16 @@ if (jeuZone) { (function () {
   /* ================================================ */
 
   /* dossier où sont rangées les images des cartes */
-  const DOSSIER_CARTES = 'images/projets/jeu/cartes/';
+  const DOSSIER_CARTES = 'images/catwalk-';
   /* images des billets : billet-50.jpg, billet-20.jpg, billet-5.jpg dans ce dossier */
-  const DOSSIER_BILLETS = 'images/projets/jeu/billet-';
+  const DOSSIER_BILLETS = 'images/catwalk-billet-';
 
   const ARGENT_DEPART = 100;   /* Fashion Coins (FC) reçus au début */
   const BONUS_DEPART = 20;     /* FC reçus à chaque passage par la case Départ */
   const TOURS_TOTAL = 2;       /* nombre de tours de plateau avant le Fashion Show */
 
   /* image du vrai plateau */
-  const IMAGE_PLATEAU = 'images/projets/jeu/plateau.jpg';
+  const IMAGE_PLATEAU = 'images/catwalk-plateau.jpg';
 
   /* les 24 cases du plateau, dans l'ordre du parcours (sens inverse des aiguilles d'une montre),
      en partant de la case Départ en bas à gauche. Format : "type|nom de la case"

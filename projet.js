@@ -63,8 +63,11 @@ if (position === -1) {
   }
 
   /* 7. Les sections, dans l'ordre d'affichage */
-  const galerie   = creerGalerie(p.titrePhotos || 'Galerie', p.photos);
-  const maquettes = creerGalerie('Maquettes', p.maquettes);
+  /* les galeries : "galeries" dans projets-data.js (autant que tu veux, chacune avec son titre) */
+  let galeries = (p.galeries || []).map(function (g) { return creerGalerie(g.titre, g.photos); }).join('');
+  /* anciennes écritures (photos / maquettes), toujours acceptées */
+  galeries += creerGalerie(p.titrePhotos || 'Galerie', p.photos);
+  galeries += creerGalerie('Maquettes', p.maquettes);
 
   /* le jeu en ligne : seulement si le projet a un bloc "jeu" */
   /* la zone #jeu est vide : c'est jeu.js qui construit le jeu dedans */
@@ -110,8 +113,7 @@ if (position === -1) {
 
     <div class="detail-intro detail-bloc">${intro}</div>
 
-    ${galerie}
-    ${maquettes}
+    ${galeries}
     ${jeu}
     ${liens}
     ${dossiers}
