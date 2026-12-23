@@ -88,19 +88,21 @@ const PROJETS = [
       },
       {
         titre: 'Les cartes',
+        largeur: 150,                     /* taille des cartes en pixels : 150 = petites */
         photos: [
-          { src: 'images/catwalk-dos-haut.jpg',       legende: 'Dos des cartes Haut' },
-          { src: 'images/catwalk-dos-bas.jpg',        legende: 'Dos des cartes Bas' },
-          { src: 'images/catwalk-dos-accessoire.jpg', legende: 'Dos des cartes Accessoire' },
-          { src: 'images/catwalk-dos-culture.jpg',    legende: 'Dos des cartes Culture Mode' },
-          { src: 'images/catwalk-dos-frip.jpg',       legende: 'Dos des cartes Frip ou Flop' },
-          { src: 'images/catwalk-haut01.jpg',         legende: 'Carte Haut' },
-          { src: 'images/catwalk-bas01.jpg',          legende: 'Carte Bas' },
-          { src: 'images/catwalk-acc07.jpg',          legende: 'Carte Accessoire' }
+          { src: 'images/catwalk-dos-haut.jpg', legende: 'Dos des cartes' },
+          { src: 'images/catwalk-haut01.jpg',   legende: 'Haut' },
+          { src: 'images/catwalk-haut08.jpg',   legende: 'Haut' },
+          { src: 'images/catwalk-bas01.jpg',    legende: 'Bas' },
+          { src: 'images/catwalk-bas06.jpg',    legende: 'Bas' },
+          { src: 'images/catwalk-acc07.jpg',    legende: 'Accessoire' },
+          { src: 'images/catwalk-acc11.jpg',    legende: 'Accessoire' },
+          { src: 'images/catwalk-acc02.jpg',    legende: 'Accessoire' }
         ]
       },
       {
         titre: 'Les billets',
+        largeur: 230,
         photos: [
           { src: 'images/catwalk-billet-50.jpg', legende: 'Billet de 50 FC' },
           { src: 'images/catwalk-billet-20.jpg', legende: 'Billet de 20 FC' },
