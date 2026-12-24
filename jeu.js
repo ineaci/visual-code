@@ -220,7 +220,10 @@ if (jeuZone) { (function () {
       texte += ` Passage par la case Départ : +${BONUS_DEPART} FC.`;
     }
     j.pos = nouvelle;
-    if (j.tours >= TOURS_TOTAL) { j.fini = true; }
+    if (j.tours >= TOURS_TOTAL) {
+      j.fini = true;
+      texte += ` ${j.nom} a terminé ses ${TOURS_TOTAL} tours !`;
+    }
     const arrivee = lireCase(PLATEAU[j.pos]);
     message = texte + (arrivee.nom && arrivee.type !== 'argent' ? ` Case « ${arrivee.nom} ».` : '');
     resoudreCase(j, arrivee);
@@ -313,11 +316,11 @@ if (jeuZone) { (function () {
 
   /* ================================================ */
   /* LE FASHION SHOW                                  */
-  /* étapes : dernier (achat) > look > defile > vote > resultat */
+  /* étapes : intro > dernier (achat) > look > defile > vote > resultat */
   /* ================================================ */
   function commencerShow() {
     phase = 'show';
-    show = { etape: 'dernier', i: 0, carte: null, votes: [], candidats: joueurs.map(function (j, k) { return k; }), gagnants: [] };
+    show = { etape: 'intro', i: 0, carte: null, votes: [], candidats: joueurs.map(function (j, k) { return k; }), gagnants: [] };
   }
 
   function nouvelleEtape(etape) { show.etape = etape; show.i = 0; show.carte = null; }
@@ -471,6 +474,7 @@ if (jeuZone) { (function () {
               <p class="jeu-tour"><span class="jeu-pion" style="background:${j.couleur}"></span> Au tour de ${esc(j.nom)}</p>
               ${haut}
               <p class="jeu-message" aria-live="polite">${esc(message)}</p>
+              <button type="button" class="jeu-lien" data-act="fin-anticipee">Passer directement au Fashion Show</button>
             </div>`;
   }
 
@@ -479,7 +483,17 @@ if (jeuZone) { (function () {
     const j = joueurs[show.i];
     let corps = '';
 
-    if (show.etape === 'dernier') {
+    if (show.etape === 'intro') {
+      corps = `<p class="jeu-tour">Fin de la partie !</p>
+               <p class="jeu-texte">Les ${TOURS_TOTAL} tours de plateau sont terminés. Place au <strong>Fashion Show</strong> :</p>
+               <ol class="jeu-texte">
+                 <li>chacun peut acheter une dernière pièce,</li>
+                 <li>chacun compose son look avec ses achats,</li>
+                 <li>on défile, puis on vote pour son look préféré.</li>
+               </ol>
+               <button type="button" class="jeu-bouton" data-act="show-commencer">Commencer le Fashion Show</button>`;
+
+    } else if (show.etape === 'dernier') {
       let achat = '';
       if (show.carte) {
         const ok = j.argent >= show.carte.prix;
@@ -629,6 +643,8 @@ if (jeuZone) { (function () {
       }
     }
     else if (act === 'show-refuser') { remettre(show.carte.cat, show.carte); show.carte = null; }
+    else if (act === 'show-commencer') { nouvelleEtape('dernier'); message = ''; }
+    else if (act === 'fin-anticipee') { commencerShow(); }
     else if (act === 'show-suivant') { suivantShow(); message = ''; }
     else if (act === 'look-toggle') {
       const p = joueurs[show.i];

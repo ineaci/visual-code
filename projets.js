@@ -22,7 +22,7 @@ listeProjets.innerHTML = PROJETS.map(function (p, i) {
   return `
     <a class="projet" href="projet.html?id=${p.id}" data-origine="${p.origine}" data-type="${p.type}">
       <div class="projet-image">
-        <img src="${p.image}" alt="${p.titre}">
+        <img src="${p.image}" alt="${p.titre}" style="filter:none">
       </div>
       <div class="projet-infos">
         <span class="projet-numero">${numero}.</span>

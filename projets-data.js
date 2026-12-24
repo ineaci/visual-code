@@ -18,46 +18,41 @@ const PROJETS = [
     origine: 'fac',
     type: 'Web design',
     annee: '2026',                        /* à corriger si besoin */
-    image: 'images/heritage-couverture.jpg',     /* image de l'encart et du haut de la page */
+    image: 'images/heritage-couverture.jpg.PNG',     /* image de l'encart et du haut de la page */
+    couvertureEntiere: true,                         /* image montrée en entier en haut de la page */
     resume: "Projet tutoré : un site web consacré au vêtement provençal.",
 
     /* Texte d'introduction : le premier paragraphe est l'accroche */
     intro: [
       "Un site web pour raconter le vêtement provençal.",
       "Heritage est un projet tutoré réalisé à la fac : la création d'un site web dédié au vêtement provençal, de la recherche à la création des contenus. (À remplacer par ton texte : le contexte, ton rôle, l'équipe.)",
-      "Retrouve ici le logo, les visuels, les posts, le site et le compte Instagram du projet."
+      "Retrouve ici le logo, les visuels, le site et le compte Instagram du projet."
     ],
 
     /* Les galeries : chacune a un titre et ses photos. Supprime un bloc { ... } pour retirer une galerie. */
     galeries: [
       {
         titre: 'Le logo',
+        largeur: 320,
         photos: [
-          { src: 'images/heritage-logo.jpg', legende: 'Logo Heritage' }
+          { src: 'images/heritage-logo.jpg.PNG', legende: 'Logo Heritage' }
         ]
       },
       {
         titre: 'Les visuels',
         photos: [
-          { src: 'images/heritage-visuel1.jpg', legende: '' },
-          { src: 'images/heritage-visuel2.jpg', legende: '' },
-          { src: 'images/heritage-visuel3.jpg', legende: '' }
-        ]
-      },
-      {
-        titre: 'Les posts',
-        photos: [
-          { src: 'images/heritage-post1.jpg', legende: '' },
-          { src: 'images/heritage-post2.jpg', legende: '' },
-          { src: 'images/heritage-post3.jpg', legende: '' }
+          { src: 'images/heritage-visuel1.jpg.PNG', legende: '' },
+          { src: 'images/heritage-visuel2.jpg.PNG', legende: '' },
+          { src: 'images/heritage-visuel3.jpg.PNG', legende: '' },
+          { src: 'images/heritage-visuel4.jpg.PNG', legende: '' }
         ]
       }
     ],
 
-    /* Liens : remplace les adresses par les vraies */
+    /* Liens */
     liens: [
-      { nom: 'Le site Heritage',      url: 'https://REMPLACE-PAR-LE-LIEN-DU-SITE',            format: 'Site web' },
-      { nom: 'Instagram Heritage',    url: 'https://www.instagram.com/REMPLACE-PAR-LE-COMPTE', format: 'Instagram' }
+      { nom: 'Le site Heritage',       url: 'https://clembrang.github.io/VP-h-ritage/', format: 'Site web' },
+      { nom: 'Instagram @vp_heritage', url: 'https://www.instagram.com/vp_heritage/',   format: 'Instagram' }
     ],
 
     dossiers: []
@@ -70,7 +65,7 @@ const PROJETS = [
     origine: 'fac',
     type: 'Jeu de société',
     annee: '2026',
-    image: 'images/catwalk-couverture.jpg',            /* image de l'encart (page Projets) */
+    image: 'images/catwalk-plateau.jpg',               /* image de l'encart (page Projets) : le plateau */
     imageDetail: 'images/catwalk-plateau.jpg',         /* image en haut de la page de présentation : le plateau */
     couvertureEntiere: true,                           /* true = le plateau est montré en entier, sans être coupé */
     resume: "Un jeu de plateau de parcours : achète, découvre la culture mode et élis l'icône de la partie.",
