@@ -1,5 +1,5 @@
 /* ============================================ */
-/* CATWALK : styles du jeu en ligne             */
+/* CATWALK : DA du jeu en ligne             */
 /* (fichier à lier dans projet.html)            */
 /* ============================================ */
 
@@ -116,7 +116,7 @@
   align-items: start;
 }
 
-/* le plateau : ton image, avec des coins plus grands que les côtés (comme sur ton visuel) */
+/* le plateau */
 .jeu-plateau {
   display: grid;
   grid-template-columns: 1.5fr repeat(5, 1fr) 1.5fr;
@@ -219,7 +219,7 @@
 .jeu-mini img { width: 34px; height: auto; border: 1px solid var(--gris); }
 .jeu-mini em { color: var(--gris); font-size: 0.8rem; }
 
-/* Fashion Show */
+/* Fashion Show et gagnant */
 .jeu-garderobe { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
 
 .jeu-choix { padding: 0; border: 3px solid transparent; background: none; cursor: pointer; }
@@ -242,7 +242,7 @@
   color: var(--jeu-rouge);
 }
 
-/* téléphone : le plateau passe au-dessus des actions */
+/* pour le format téléphone : le plateau passe au-dessus des actions */
 @media (max-width: 800px) {
   .jeu-table { grid-template-columns: 1fr; gap: 30px; }
   .jeu-plateau { padding: 6px; gap: 3px; }

@@ -7,7 +7,7 @@ const jeuZone = document.getElementById('jeu');
 if (jeuZone) { (function () {
 
   /* ================================================ */
-  /* RÉGLAGES (tout ce que tu peux modifier est ici)  */
+  /* RÉGLAGES */
   /* ================================================ */
 
   /* dossier où sont rangées les images des cartes */
@@ -52,7 +52,7 @@ if (jeuZone) { (function () {
   ];
 
   /* couleur des 6 pions */
-  const COULEURS = ['#c75454', '#111111', '#e6a15c', '#6f8f78', '#7d6aa8', '#4f7fa8'];
+  const COULEURS = ['#c65453', '#634A44', '#E6D5BE', '#C9CDBE', '#9D8679', '#CE9182'];
 
   /* prix de chaque carte, dans l'ordre des images haut01.jpg, haut02.jpg... */
   const PRIX = {
