@@ -10,7 +10,7 @@
   --gris: #6b665e;                  /* gris chaud pour les textes discrets */
  
   --nom-prenom: 'Cormorant Garamond', serif;    /* police de « Inea » */
-  --nom-famille: 'Cormorant Garamond', serif;   /* police de « Civaux » : change seulement cette ligne pour tester une autre */
+  --nom-famille: 'Cormorant Garamond', serif;   /* police de « Civaux » */
   --serif: 'Cormorant Garamond', serif;         /* titres */
   --sans: 'Jost', sans-serif;                   /* texte courant */
 }
@@ -325,7 +325,7 @@ figcaption {
   color: var(--noir);
 }
  
-/* Lien CV */
+/* possibilité d'ouvrir le CV */
 .cv { margin: 50px 0 0; }
  
 .cv a {
@@ -693,7 +693,7 @@ footer p { margin: 0; }
 .detail-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
  
 /* ============================================ */
-/* CATWALK : styles du jeu en ligne             */
+/* CATWALK : DA du jeu en ligne             */
 /* (fichier à lier dans projet.html)            */
 /* ============================================ */
  

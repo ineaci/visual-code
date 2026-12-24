@@ -1,6 +1,4 @@
 /* Mes projets */
-/* Pour ajouter un projet : copie un bloc { ... }, colle-le à la suite */
-/* (avec une virgule entre deux blocs) et change le texte */
 
 /* Les deux origines possibles et leur nom affiché */
 const ORIGINES = {
@@ -17,7 +15,7 @@ const PROJETS = [
     titre: 'Heritage',
     origine: 'fac',
     type: 'Web design',
-    annee: '2026',                        /* à corriger si besoin */
+    annee: '2026',                       
     image: 'images/heritage-couverture.jpg.PNG',     /* image de l'encart et du haut de la page */
     couvertureEntiere: true,                         /* image montrée en entier en haut de la page */
     resume: "Projet tutoré : un site web consacré au vêtement provençal.",
@@ -29,7 +27,7 @@ const PROJETS = [
       "Retrouve ici le logo, les visuels, le site et le compte Instagram du projet."
     ],
 
-    /* Les galeries : chacune a un titre et ses photos. Supprime un bloc { ... } pour retirer une galerie. */
+    /* Les galeries : chacune a un titre et ses photos */
     galeries: [
       {
         titre: 'Le logo',

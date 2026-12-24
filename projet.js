@@ -31,8 +31,7 @@ if (position === -1) {
       </div>`;
   }
 
-  /* 5. Fabrique une galerie de photos (renvoie du vide s'il n'y a aucune photo)
-        largeur : facultatif. Si on la donne (ex : 150), les images sont petites, côte à côte, comme des cartes.
+  /* 5. Fabrique une galerie de photos, les images sont petites, côte à côte, comme des cartes.
         Les images sont en couleur dès le départ. */
   function creerGalerie(titre, liste, largeur) {
     if (!liste || liste.length === 0) { return ''; }
@@ -67,7 +66,7 @@ if (position === -1) {
   }
 
   /* 7. Les sections, dans l'ordre d'affichage */
-  /* les galeries : "galeries" dans projets-data.js (autant que tu veux, chacune avec son titre) */
+  /* les galeries : "galeries" dans projets-data.js (chacune avec son titre) */
   let galeries = (p.galeries || []).map(function (g) { return creerGalerie(g.titre, g.photos, g.largeur); }).join('');
   /* anciennes écritures (photos / maquettes), toujours acceptées */
   galeries += creerGalerie(p.titrePhotos || 'Galerie', p.photos);
@@ -89,7 +88,7 @@ if (position === -1) {
   const liens    = creerListe('Liens', p.liens, 'url');
   const dossiers = creerListe('Dossiers', p.dossiers, 'fichier');
 
-  /* 8. Projet précédent / suivant (on boucle) */
+  /* 8. Projet précédent / suivant (en boucle) */
   const precedent = PROJETS[(position - 1 + PROJETS.length) % PROJETS.length];
   const suivant = PROJETS[(position + 1) % PROJETS.length];
   let navigation = '';
